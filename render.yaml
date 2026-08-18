@@ -1,0 +1,12 @@
+# Optional: lets Render auto-configure the backend service from this file
+# (Render dashboard -> New -> Blueprint -> point at this repo).
+services:
+  - type: web
+    name: dsa-tracker-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: FRONTEND_URL
+        sync: false
